@@ -45,7 +45,7 @@ modifier = ".sha256sum"
 
 [dprint]
 url = "https://github.com/dprint/dprint/releases/download/0.66.1/dprint-x86_64-unknown-linux-gnu.zip"
-expected = "d1aaf0c6d015931b860804eda5bf7fac9d29e2253351b7d6b0177e6b03a8776d"
+expected = "6cdca80d5a49a2782c08200a74bdb95579140365fef24dd7c48242d31c3d2991"
 version = "--version"
 modifier = "SHASUMS256.txt"
 
