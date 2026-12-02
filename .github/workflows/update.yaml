@@ -18,29 +18,30 @@ permissions: {}
 jobs:
   update:
     runs-on: ubuntu-26.04
+    env:
+      GIT_CONFIG_COUNT: 2
+      GIT_CONFIG_KEY_0: user.name
+      GIT_CONFIG_VALUE_0: Keith Maxwell [Automation]
+      GIT_CONFIG_KEY_1: user.email
+      GIT_CONFIG_VALUE_1: keith.maxwell@gmail.com
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: git rebase ${{ github.event.pull_request.base.sha }}
+        if: github.event_name == 'pull_request'
       - env: { TARGET: "${{ inputs.target }}" }
         run: python3 --version && python3 bin/update.py "--target=$TARGET"
       - env:
           DEPLOY_KEY: ${{ secrets.DOTFILES_DEPLOY_KEY }}
           REPOSITORY: git@github.com:${{ github.repository }}.git
-          REFSPEC: >-
-            HEAD:${{
-              github.event_name == 'pull_request'
-              && github.head_ref
-              || github.ref
-            }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          EXPECTED: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           if git diff --exit-code ; then exit 0 ; fi
-          git \
-            -c 'user.name=Keith Maxwell [Automation]' \
-            -c user.email=keith.maxwell@gmail.com \
-            commit \
-            --all \
+          git commit --all \
             "--message=Update checksum using .github/workflows/update.yaml"
           mkdir --parents ~/.ssh
           echo "$DEPLOY_KEY" > ~/.ssh/id_ed25519
@@ -52,5 +53,8 @@ jobs:
           AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl \
           > ~/.ssh/known_hosts
           GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519" \
-            git push "$REPOSITORY" "$REFSPEC"
+            git push \
+              "--force-with-lease=refs/heads/$BRANCH:$EXPECTED" \
+              "$REPOSITORY" \
+              "HEAD:refs/heads/$BRANCH"
         if: github.actor == 'maxwell-k'
