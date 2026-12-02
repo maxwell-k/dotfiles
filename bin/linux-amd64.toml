@@ -147,7 +147,7 @@ ignore = ["LICENSE"]
 prefix = "ssh-tpm-agent/"
 
 [dnscontrol]
-url = "https://github.com/DNSControl/dnscontrol/releases/download/v5.10.1/dnscontrol_5.10.1_linux_amd64.tar.gz"
+url = "https://github.com/DNSControl/dnscontrol/releases/download/v5.11.0/dnscontrol_5.11.0_linux_amd64.tar.gz"
 expected = "bf4b97b10e1501d953c143bad4cfbda945261762ed4d8ae36515f739663aea5b"
 ignore = ["LICENSE", "README.md"]
 version = "--version"
