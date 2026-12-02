@@ -92,7 +92,7 @@ jobs:
         with: { enable-cache: false }
       - run: >-
           git ls-files '*.py' ':(exclude)local/bin/landscape.py'
-          | xargs --verbose --max-args=1
+          | xargs --verbose --max-args=1 --no-run-if-empty
           uv --preview-features check-command check --script
       # local/bin/landscape.py is excluded above because it has a dependency on
       # python-sane. python-sane does not publish wheels and requires a C
