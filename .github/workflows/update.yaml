@@ -30,17 +30,15 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: git rebase ${{ github.event.pull_request.base.sha }}
+        if: github.event_name == 'pull_request'
       - env: { TARGET: "${{ inputs.target }}" }
         run: python3 --version && python3 bin/update.py "--target=$TARGET"
       - env:
           DEPLOY_KEY: ${{ secrets.DOTFILES_DEPLOY_KEY }}
           REPOSITORY: git@github.com:${{ github.repository }}.git
-          REFSPEC: >-
-            HEAD:${{
-              github.event_name == 'pull_request'
-              && github.head_ref
-              || github.ref
-            }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          EXPECTED: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           if git diff --exit-code ; then exit 0 ; fi
           git commit --all \
@@ -55,5 +53,8 @@ jobs:
           AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl \
           > ~/.ssh/known_hosts
           GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519" \
-            git push "$REPOSITORY" "$REFSPEC"
+            git push \
+              "--force-with-lease=refs/heads/$BRANCH:$EXPECTED" \
+              "$REPOSITORY" \
+              "HEAD:refs/heads/$BRANCH"
         if: github.actor == 'maxwell-k'
