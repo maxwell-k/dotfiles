@@ -69,6 +69,11 @@
       "description": "Automerge upgrades to GitHub Actions",
       "matchManagers": ["github-actions"],
       "automerge": true
+    },
+    {
+      "description": "lf uses versioning like r41, r42 …",
+      "matchPackageNames": ["gokcehan/lf"],
+      "versioning": "regex:^r(?<major>\\d+)$"
     }
   ],
   "rebaseWhen": "behind-base-branch"
