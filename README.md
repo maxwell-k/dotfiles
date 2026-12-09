@@ -61,8 +61,7 @@ Commands to install configuration files and executables:
 cd ~/github.com/maxwell-k/dotfiles \
 && bin/install.py \
 && bin/linux-amd64.toml \
-&& bin/github.toml \
-&& bin/python.toml
+&& bin/github.toml
 ```
 
 ## Test strategy
