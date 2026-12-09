@@ -154,7 +154,7 @@ version = "--version"
 
 [lf]
 url = "https://github.com/gokcehan/lf/releases/download/r42/lf-linux-amd64.tar.gz"
-expected = "c7c4237b5d8618a13bbe01592859d89d6de0f460f8483b8e47c0f8c416203275"
+expected = "c6abe6c0c11a0a4ae89754884aad67de18decc113935cbc5eaa57dc0d1850fb4"
 version = "-version"
 
 # bin/linux-amd64.toml
