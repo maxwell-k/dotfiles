@@ -82,7 +82,7 @@ ignore = [
 version = "--version"
 
 [jsonnet-language-server]
-url = "https://github.com/grafana/jsonnet-language-server/releases/download/v0.17.0/jsonnet-language-server_0.17.0_linux_amd64"
+url = "https://github.com/grafana/jsonnet-language-server/releases/download/v0.18.0/jsonnet-language-server_0.18.0_linux_amd64"
 expected = "1d4327c93505570d9e5bfe43c3b14da669c2e929c4ada3fcd6b4bf97c7cff34e"
 version = "--version"
 modifier = "_checksums.txt"
