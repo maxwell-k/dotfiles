@@ -1,3 +1,4 @@
+set hidden
 set ifs "\n"
 
 cmd trash %trash-put $fx
