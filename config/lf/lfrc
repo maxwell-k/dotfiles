@@ -1,5 +1,4 @@
-map i !hterm-show-file.sh "$f"
-
+set hidden
 set ifs "\n"
 
 cmd trash %trash-put $fx

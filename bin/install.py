@@ -29,6 +29,8 @@ SPECIFICATIONS: list[tuple[str] | tuple[str, str]] = [
     ("~/.config/jj/config.toml",),
     ("~/.config/lf/lfrc",),
     ("~/.config/litecli/config",),
+    ("~/.config/mpv/input.conf",),
+    ("~/.config/mpv/mpv.conf",),
     ("~/.config/newsboat/config",),
     ("~/.config/newsboat/urls",),
     ("~/.config/pgcli/config",),

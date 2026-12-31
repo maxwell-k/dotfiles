@@ -4,3 +4,4 @@
 font-feature = -calt
 keybind = alt+h=goto_split:left
 keybind = alt+l=goto_split:right
+keybind = super+d=toggle_window_decorations
